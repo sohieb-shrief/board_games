@@ -1,24 +1,22 @@
-// File with team details and who did which part of the code
-SECTION:       S05
+SECTION:       S15
 
-ZIP_FILE:      CS213_A2_Part2_S05_ID1_ID2_ID3_ID4.zip
+ZIP_FILE:      CS213_A3_Part1_S15_20250263_20250330_20250334_20250367.zip
 
-ID1:           20250001
-NAME1:         Full Name
-FILES1:        Memory.h, Memory.cpp
+ID1:           20250263
+NAME1:         Zyad Mahmoud Aly
+FILES1:        
 
-ID2:           20250002
-NAME2:         Full Name
-FILES2:        CPU.h, CPU.cpp
+ID2:           20250330
+NAME2:         Sohieb Shrief Ahmed
+FILES2:        
 
-ID3:           20250003
-NAME3:         Full Name
-FILES3:        Machine.h, Machine.cpp
+ID3:           20250334
+NAME3:         Taha Ibrahim Mohamed
+FILES3:        
 
-ID4:           20250004
-NAME4:         Full Name
-FILES4:        A2-S05-IDs.cpp
+ID4:           20250367
+NAME4:         Abdelrhman Amr Abdelrhman
+FILES4:        
 
-GITHUB:        https://github.com/...
-VIDEO_DESIGN:  https://youtube.com/...
-VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
+GITHUB:   https://github.com/sohieb-shrief/board_games     
+VIDEO_DESIGN:  
