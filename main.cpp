@@ -2,6 +2,7 @@
 #include "XO_Game.h"
 #include "Numerical_XO.h"
 #include  "Memory_XO.h"
+#include "FiveByFive_XO.h"
 #include <iostream>
 
 void play_xo() {
@@ -31,6 +32,15 @@ void play_memory_xo() {
     game.run();
 }
 
+void play_five_by_five_xo() {
+    auto ui = std::make_shared<FiveByFiveConsoleUI>();
+    auto board = std::make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -39,6 +49,7 @@ int main() {
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical X-O (3x3)\n"
             << "3. Memory X-O (3x3)\n"
+            << "4. Five-by-Five X-O (5x5)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -60,6 +71,9 @@ int main() {
             break;
         case 3:
             play_memory_xo();
+            break;
+        case 4:
+            play_five_by_five_xo();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
