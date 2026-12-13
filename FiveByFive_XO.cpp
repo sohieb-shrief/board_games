@@ -62,7 +62,7 @@ int FiveByFiveBoard::count_three_in_a_row(char symbol) const {
 }
 bool FiveByFiveBoard::is_win(const bgf::Player<char>& player) const {
     if (n_moves < 24 ) {
-        return false; // Not enough moves to have a win
+        return false;
     }
     char my_symbol = player.get_symbol();
     char opp_symbol = (my_symbol == 'X') ? 'O' : 'X';
@@ -70,7 +70,7 @@ bool FiveByFiveBoard::is_win(const bgf::Player<char>& player) const {
 }
 bool FiveByFiveBoard::is_draw(const bgf::Player<char>& player) const {
     if (n_moves < 24) {
-        return false; // Not enough moves to have a draw
+        return false; 
     }
     char my_symbol = player.get_symbol();
     char opp_symbol = (my_symbol == 'X') ? 'O' : 'X';
@@ -79,7 +79,7 @@ bool FiveByFiveBoard::is_draw(const bgf::Player<char>& player) const {
 
 bool FiveByFiveBoard::is_lose(const bgf::Player<char>& player) const {
     if (n_moves < 24) {
-        return false; // Not enough moves to have a lose
+        return false;
     }
     char my_symbol = player.get_symbol();
     char opp_symbol = (my_symbol == 'X') ? 'O' : 'X';
