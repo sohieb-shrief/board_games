@@ -4,6 +4,8 @@
 #include  "Memory_XO.h"
 #include "FiveByFive_XO.h"
 #include "Word_XO.h"
+#include "Diamond_Game.h"
+#include "Misere_Game.h"
 #include <iostream>
 
 void play_xo() {
@@ -51,6 +53,24 @@ void play_word_xo() {
     game.run();
 }
 
+void play_diamond_game() {
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_misere_game() {
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto board = std::make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -61,6 +81,8 @@ int main() {
             << "3. Memory X-O (3x3)\n"
             << "4. Five-by-Five X-O (5x5)\n"
             << "5. Word X-O (3x3)\n"
+            << "6. Diamond Game (5x5)\n"
+            << "7. Misere Game (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -88,6 +110,12 @@ int main() {
             break;
         case 5:
             play_word_xo();
+            break;
+        case 6:
+            play_diamond_game();
+            break;
+        case 7:
+            play_misere_game();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
