@@ -6,6 +6,8 @@
 #include "Word_XO.h"
 #include "Diamond_Game.h"
 #include "Misere_Game.h"
+#include "Game7_4x4.h"
+#include "Game8_Pyramid.h"
 #include <iostream>
 
 void play_xo() {
@@ -71,6 +73,24 @@ void play_misere_game() {
     game.run();
 }
 
+void play_four_by_four_game() {
+    auto ui = std::make_shared<FourByFourUI>();
+    auto board = std::make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_pyramid_game() {
+    auto ui = std::make_shared<PyramidUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -83,6 +103,8 @@ int main() {
             << "5. Word X-O (3x3)\n"
             << "6. Diamond Game (5x5)\n"
             << "7. Misere Game (3x3)\n"
+            << "8. Four-by-Four Game (4x4)\n"
+            << "9. Pyramid Game (5x5)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -116,6 +138,12 @@ int main() {
             break;
         case 7:
             play_misere_game();
+            break;
+        case 8:
+            play_four_by_four_game();
+            break;
+        case 9:
+            play_pyramid_game();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
