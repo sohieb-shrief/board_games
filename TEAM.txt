@@ -4,7 +4,7 @@ ZIP_FILE:      A3_S15_Part2_Aya_20250263_20250330_20250334_20250367.zip
 
 ID1:           20250263
 NAME1:         Zyad Mahmoud Aly
-FILES1:        Games 1 & 2 + Video
+FILES1:        Games 1 & 2 
 
 ID2:           20250330
 NAME2:         Sohieb Shrief Ahmed
@@ -12,12 +12,12 @@ FILES2:        Games 3 & 4 + PDF Document
 
 ID3:           20250334
 NAME3:         Taha Ibrahim Mohamed
-FILES3:        Games 5 & 6
+FILES3:        Games 5 & 6 + Video
 
 ID4:           20250367
 NAME4:         Abdelrhman Amr Abdelrhman
 FILES4:        Games 7 & 8
 
 GITHUB:   https://github.com/sohieb-shrief/board_games     
-Video_Link:  
+Video_Link:  https://youtu.be/vuwjaAd0sPM
 

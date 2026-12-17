@@ -10,6 +10,7 @@
 #include "Game8_Pyramid.h"
 #include "FourInARow_Game.h"
 #include "SUS_Game.h"
+#include "Infinity_XO.h"
 #include <iostream>
 
 void play_xo() {
@@ -111,22 +112,37 @@ void play_sus_game() {
     game.run();
 }
 
+void play_infinity_xo() {
+    auto ui = std::make_shared<InfinityConsoleUI>();
+    auto board = std::make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
+            << "Grouped Games:\n"
+            << "==============================\n"
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical X-O (3x3)\n"
             << "3. Memory X-O (3x3)\n"
-            << "4. Five-by-Five X-O (5x5)\n"
-            << "5. Word X-O (3x3)\n"
-            << "6. Diamond Game (5x5)\n"
-            << "7. Misere Game (3x3)\n"
-            << "8. Four-by-Four Game (4x4)\n"
-            << "9. Pyramid Game (5x5)\n"
-            << "10. Four in a Row (4x4)\n"
-            << "11. SUS Game (5x5)\n"
+            << "4. Infinity X-O (3x3)\n"
+            << "==============================\n"
+            << "Individual Games:\n"
+            << "==============================\n"
+            << "5. Five-by-Five X-O (5x5)\n"
+            << "6. Word X-O (3x3)\n"
+            << "7. Diamond Game (5x5)\n"
+            << "8. Misere Game (3x3)\n"
+            << "9. Four-by-Four Game (4x4)\n"
+            << "10. Pyramid Game (5x5)\n"
+            << "11. Four in a Row (4x4)\n"
+            << "12. SUS Game (5x5)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -150,27 +166,30 @@ int main() {
             play_memory_xo();
             break;
         case 4:
-            play_five_by_five_xo();
+            play_infinity_xo();
             break;
         case 5:
-            play_word_xo();
+            play_five_by_five_xo();
             break;
         case 6:
-            play_diamond_game();
+            play_word_xo();
             break;
         case 7:
-            play_misere_game();
+            play_diamond_game();
             break;
         case 8:
-            play_four_by_four_game();
+            play_misere_game();
             break;
         case 9:
-            play_pyramid_game();
+            play_four_by_four_game();
             break;
         case 10:
-            play_four_in_a_row_game();
+            play_pyramid_game();
             break;
         case 11:
+            play_four_in_a_row_game();
+            break;
+        case 12:
             play_sus_game();
             break;
         default:
