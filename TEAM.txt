@@ -1,6 +1,6 @@
 SECTION:       S15
 
-ZIP_FILE:      CS213_A3_Part1_S15_20250263_20250330_20250334_20250367.zip
+ZIP_FILE:      A3_S15_Part2_Aya_20250263_20250330_20250334_20250367.zip
 
 ID1:           20250263
 NAME1:         Zyad Mahmoud Aly
@@ -20,3 +20,4 @@ FILES4:        Games 7 & 8
 
 GITHUB:   https://github.com/sohieb-shrief/board_games     
 Video_Link:  
+

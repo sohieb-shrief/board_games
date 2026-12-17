@@ -8,6 +8,8 @@
 #include "Misere_Game.h"
 #include "Game7_4x4.h"
 #include "Game8_Pyramid.h"
+#include "FourInARow_Game.h"
+#include "SUS_Game.h"
 #include <iostream>
 
 void play_xo() {
@@ -91,6 +93,24 @@ void play_pyramid_game() {
     game.run();
 }
 
+void play_four_in_a_row_game() {
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_sus_game() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -105,6 +125,8 @@ int main() {
             << "7. Misere Game (3x3)\n"
             << "8. Four-by-Four Game (4x4)\n"
             << "9. Pyramid Game (5x5)\n"
+            << "10. Four in a Row (4x4)\n"
+            << "11. SUS Game (5x5)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -144,6 +166,12 @@ int main() {
             break;
         case 9:
             play_pyramid_game();
+            break;
+        case 10:
+            play_four_in_a_row_game();
+            break;
+        case 11:
+            play_sus_game();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
